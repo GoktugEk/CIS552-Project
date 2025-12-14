@@ -1,0 +1,142 @@
+{
+  "label": "denormalized",
+  "query_times": [
+    1.8009867668151855,
+    0.5614159107208252,
+    0.5146582126617432,
+    0.5248198509216309,
+    0.9859089851379395
+  ],
+  "num_results": [
+    146602,
+    32683,
+    383,
+    19,
+    9405
+  ],
+  "sample_results": [
+    [
+      [
+        "A, Pranesh E",
+        "09/16/1984"
+      ],
+      [
+        "Aaron Baker",
+        "01/24/1990"
+      ],
+      [
+        "Aaron Baker",
+        "01/25/1965"
+      ],
+      [
+        "Aaron Baker",
+        "03/07/1984"
+      ],
+      [
+        "Aaron Baker",
+        "03/08/1968"
+      ]
+    ],
+    [
+      [
+        "David Stevens",
+        "University of Illinois",
+        "Urbana-Champaign"
+      ],
+      [
+        "Alec Smith",
+        "University of Texas",
+        "Dallas"
+      ],
+      [
+        "Katrina Brown",
+        "University of California",
+        "Davis"
+      ],
+      [
+        "Heather Rowe",
+        "University of Florida",
+        "Gainesville"
+      ],
+      [
+        "Kimberly Foster",
+        "University of Florida",
+        "Miami"
+      ]
+    ],
+    [
+      [
+        "Saghand, Mohammad Pourghasemi",
+        "Professor"
+      ],
+      [
+        "Jonathan Winters",
+        "Professor"
+      ],
+      [
+        "Carrie Benton",
+        "Professor"
+      ],
+      [
+        "Jodi Lee",
+        "Professor"
+      ],
+      [
+        "Matthew Savage",
+        "Professor"
+      ]
+    ],
+    [
+      [
+        "Amherst",
+        1384
+      ],
+      [
+        "Austin",
+        1730
+      ],
+      [
+        "Berkeley",
+        1670
+      ],
+      [
+        "Boston",
+        1342
+      ],
+      [
+        "Chicago",
+        2147
+      ]
+    ],
+    [
+      [
+        "Morgan Jones",
+        19164288.0
+      ],
+      [
+        "David Stevens",
+        19477913.0
+      ],
+      [
+        "Alec Smith",
+        33250583.0
+      ],
+      [
+        "Amanda Hunter",
+        13836379.0
+      ],
+      [
+        "Katrina Brown",
+        19788392.0
+      ]
+    ]
+  ],
+  "queries": [
+    "\n    SELECT DISTINCT PersonName, BirthDate\n    FROM salary_data;\n    ",
+    "\n    SELECT DISTINCT S.PersonName, S.SchoolName, S.SchoolCampus\n    FROM salary_data S\n    WHERE stillWorking = \"yes\";\n    ",
+    "\n    SELECT PersonName, JobTitle\n    FROM salary_data\n    WHERE JobTitle = \"Professor\" \n    AND SchoolName = \"University of Massachusetts\"\n    AND SchoolCampus = \"Dartmouth\"\n    AND stillWorking = \"yes\";\n    ",
+    "\n    SELECT SchoolCampus, COUNT(DISTINCT PersonName) AS NumPeople\n    FROM  salary_data\n    WHERE stillWorking = \"yes\"\n    GROUP BY SchoolCampus;\n    ",
+    "\n    SELECT PersonName, SUM(Earnings) AS TotalEarnings\n    FROM salary_data\n    GROUP BY PersonName;\n    "
+  ],
+  "db_name": "CIS552_plain_100MB"
+}

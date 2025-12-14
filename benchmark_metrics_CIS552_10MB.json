@@ -1,0 +1,142 @@
+{
+  "label": "normalized",
+  "query_times": [
+    0.028711795806884766,
+    0.12604403495788574,
+    0.009346961975097656,
+    0.10044169425964355,
+    0.13667511940002441
+  ],
+  "num_results": [
+    14729,
+    3592,
+    38,
+    19,
+    7429
+  ],
+  "sample_results": [
+    [
+      [
+        "Sara Davis",
+        "10/08/1987"
+      ],
+      [
+        "Dang Tran",
+        "04/13/1984"
+      ],
+      [
+        "Robert Kirby",
+        "01/26/1955"
+      ],
+      [
+        "Tyler Sanchez",
+        "12/05/1966"
+      ],
+      [
+        "Jeffrey Ortiz",
+        "05/30/1955"
+      ]
+    ],
+    [
+      [
+        "Alison Potts",
+        "University of Florida",
+        "Tampa"
+      ],
+      [
+        "Anna Perez",
+        "University of Florida",
+        "Tampa"
+      ],
+      [
+        "Mark Kelly",
+        "University of Florida",
+        "Tampa"
+      ],
+      [
+        "Karina Rush",
+        "University of Florida",
+        "Tampa"
+      ],
+      [
+        "Abigail Abbott",
+        "University of Florida",
+        "Tampa"
+      ]
+    ],
+    [
+      [
+        "Paul Thomas",
+        "Professor"
+      ],
+      [
+        "Danielle Morris",
+        "Professor"
+      ],
+      [
+        "Paula Smith",
+        "Professor"
+      ],
+      [
+        "Zachary Medina",
+        "Professor"
+      ],
+      [
+        "Latasha Mahoney",
+        "Professor"
+      ]
+    ],
+    [
+      [
+        "Amherst",
+        154
+      ],
+      [
+        "Austin",
+        191
+      ],
+      [
+        "Berkeley",
+        189
+      ],
+      [
+        "Boston",
+        139
+      ],
+      [
+        "Chicago",
+        232
+      ]
+    ],
+    [
+      [
+        "Sara Davis",
+        7116531.0
+      ],
+      [
+        "Dang Tran",
+        1696171.0
+      ],
+      [
+        "Robert Kirby",
+        1782189.0
+      ],
+      [
+        "Tyler Sanchez",
+        4269212.0
+      ],
+      [
+        "Jeffrey Ortiz",
+        1704490.0
+      ]
+    ]
+  ],
+  "queries": [
+    "\n    -- Query 1: List the unique PersonNames along with their BirthDates.\n    SELECT DISTINCT p.PersonName, p.BirthDate\n    FROM person p;\n    ",
+    "\n    -- Query 2: List the unique PersonNames of people who are currently actively working, along with the School Name and School Campus they are working at.\n    SELECT DISTINCT p.PersonName, s.SchoolName, s.SchoolCampus\n    FROM employment e\n    JOIN person p ON e.PersonID = p.PersonID\n    JOIN graduation g ON e.PersonID = g.PersonID\n    JOIN school s ON g.SchoolID = s.SchoolID\n    WHERE e.stillWorking = 'yes';\n    ",
+    "\n    -- Query 3: Show the names and job titles of all Assistant Professors (job title) currently working at University of Massachusetts Dartmouth.\n    SELECT p.PersonName, j.JobTitle\n    FROM employment e\n    JOIN person p ON e.PersonID = p.PersonID\n    JOIN job j ON e.JobID = j.JobID\n    JOIN graduation g ON e.PersonID = g.PersonID\n    JOIN school s ON g.SchoolID = s.SchoolID\n    WHERE j.JobTitle = 'Professor'\n      AND s.SchoolName = 'University of Massachusetts'\n      AND s.SchoolCampus = 'Dartmouth'\n      AND e.stillWorking = 'yes';\n    ",
+    "\n    -- Query 4: Show how many people are working at each Campus currently (most recent year, actively working).\n    SELECT s.SchoolCampus, COUNT(DISTINCT e.PersonID) AS NumPeople\n    FROM employment e\n    JOIN graduation g ON e.PersonID = g.PersonID\n    JOIN school s ON g.SchoolID = s.SchoolID\n    WHERE e.stillWorking = 'yes'\n    GROUP BY s.SchoolCampus;\n    ",
+    "\n    -- Query 5: Show the total earnings of each unique person along with their person names across all years.\n    SELECT p.PersonName, SUM(e.Earnings) AS TotalEarnings\n    FROM employment e\n    JOIN person p ON e.PersonID = p.PersonID\n    GROUP BY p.PersonName;\n    "
+  ],
+  "db_name": "CIS552_10MB"
+}

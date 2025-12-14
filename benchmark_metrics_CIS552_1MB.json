@@ -1,0 +1,142 @@
+{
+  "label": "normalized",
+  "query_times": [
+    0.005995035171508789,
+    0.01341104507446289,
+    0.0033011436462402344,
+    0.007737159729003906,
+    0.02198195457458496
+  ],
+  "num_results": [
+    2827,
+    728,
+    11,
+    19,
+    2433
+  ],
+  "sample_results": [
+    [
+      [
+        "Monika Munireddy",
+        "05/22/1968"
+      ],
+      [
+        "Matthew Frazier",
+        "04/05/1983"
+      ],
+      [
+        "Margaret Mitchell",
+        "09/26/1995"
+      ],
+      [
+        "Carlos Garrett",
+        "09/03/1991"
+      ],
+      [
+        "Kimberly Stein",
+        "09/05/1996"
+      ]
+    ],
+    [
+      [
+        "Monika Munireddy",
+        "University of Massachusetts",
+        "Dartmouth"
+      ],
+      [
+        "Matthew Frazier",
+        "University of Florida",
+        "Orlando"
+      ],
+      [
+        "Richard Lopez",
+        "University of Massachusetts",
+        "Dartmouth"
+      ],
+      [
+        "Mary Coleman",
+        "University of California",
+        "Berkeley"
+      ],
+      [
+        "Todd Johnson",
+        "University of Florida",
+        "Miami"
+      ]
+    ],
+    [
+      [
+        "Grant Spencer",
+        "Professor"
+      ],
+      [
+        "Gregory Church",
+        "Professor"
+      ],
+      [
+        "Roy Jones",
+        "Professor"
+      ],
+      [
+        "Sarah Burke",
+        "Professor"
+      ],
+      [
+        "Melissa Pace",
+        "Professor"
+      ]
+    ],
+    [
+      [
+        "Amherst",
+        34
+      ],
+      [
+        "Austin",
+        28
+      ],
+      [
+        "Berkeley",
+        30
+      ],
+      [
+        "Boston",
+        36
+      ],
+      [
+        "Chicago",
+        56
+      ]
+    ],
+    [
+      [
+        "Monika Munireddy",
+        1228365.0
+      ],
+      [
+        "Matthew Frazier",
+        1094654.0
+      ],
+      [
+        "Margaret Mitchell",
+        1153163.0
+      ],
+      [
+        "Carlos Garrett",
+        1252488.0
+      ],
+      [
+        "Kimberly Stein",
+        662676.0
+      ]
+    ]
+  ],
+  "queries": [
+    "\n    -- Query 1: List the unique PersonNames along with their BirthDates.\n    SELECT DISTINCT p.PersonName, p.BirthDate\n    FROM person p;\n    ",
+    "\n    -- Query 2: List the unique PersonNames of people who are currently actively working, along with the School Name and School Campus they are working at.\n    SELECT DISTINCT p.PersonName, s.SchoolName, s.SchoolCampus\n    FROM employment e\n    JOIN person p ON e.PersonID = p.PersonID\n    JOIN graduation g ON e.PersonID = g.PersonID\n    JOIN school s ON g.SchoolID = s.SchoolID\n    WHERE e.stillWorking = 'yes';\n    ",
+    "\n    -- Query 3: Show the names and job titles of all Assistant Professors (job title) currently working at University of Massachusetts Dartmouth.\n    SELECT p.PersonName, j.JobTitle\n    FROM employment e\n    JOIN person p ON e.PersonID = p.PersonID\n    JOIN job j ON e.JobID = j.JobID\n    JOIN graduation g ON e.PersonID = g.PersonID\n    JOIN school s ON g.SchoolID = s.SchoolID\n    WHERE j.JobTitle = 'Professor'\n      AND s.SchoolName = 'University of Massachusetts'\n      AND s.SchoolCampus = 'Dartmouth'\n      AND e.stillWorking = 'yes';\n    ",
+    "\n    -- Query 4: Show how many people are working at each Campus currently (most recent year, actively working).\n    SELECT s.SchoolCampus, COUNT(DISTINCT e.PersonID) AS NumPeople\n    FROM employment e\n    JOIN graduation g ON e.PersonID = g.PersonID\n    JOIN school s ON g.SchoolID = s.SchoolID\n    WHERE e.stillWorking = 'yes'\n    GROUP BY s.SchoolCampus;\n    ",
+    "\n    -- Query 5: Show the total earnings of each unique person along with their person names across all years.\n    SELECT p.PersonName, SUM(e.Earnings) AS TotalEarnings\n    FROM employment e\n    JOIN person p ON e.PersonID = p.PersonID\n    GROUP BY p.PersonName;\n    "
+  ],
+  "db_name": "CIS552_1MB"
+}

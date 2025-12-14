@@ -1,0 +1,142 @@
+{
+  "label": "denormalized",
+  "query_times": [
+    0.011074066162109375,
+    0.007678031921386719,
+    0.005406856536865234,
+    0.00591588020324707,
+    0.013398170471191406
+  ],
+  "num_results": [
+    2827,
+    728,
+    11,
+    19,
+    2433
+  ],
+  "sample_results": [
+    [
+      [
+        "Monika Munireddy",
+        "05/22/1968"
+      ],
+      [
+        "Samantha Morgan",
+        "10/02/1964"
+      ],
+      [
+        "James Orr",
+        "06/29/1968"
+      ],
+      [
+        "Shannon Jordan",
+        "11/01/1966"
+      ],
+      [
+        "Theresa Marshall",
+        "08/14/1995"
+      ]
+    ],
+    [
+      [
+        "Monika Munireddy",
+        "University of Massachusetts",
+        "Dartmouth"
+      ],
+      [
+        "Samantha Morgan",
+        "University of Texas",
+        "San Antonio"
+      ],
+      [
+        "Theresa Marshall",
+        "University of Massachusetts",
+        "Lowell"
+      ],
+      [
+        "Eddie Hall",
+        "University of California",
+        "Berkeley"
+      ],
+      [
+        "Matthew Frazier",
+        "University of Florida",
+        "Orlando"
+      ]
+    ],
+    [
+      [
+        "Preetham Thatikonda",
+        "Professor"
+      ],
+      [
+        "Barry Shaffer",
+        "Professor"
+      ],
+      [
+        "Krista Freeman",
+        "Professor"
+      ],
+      [
+        "Laura King",
+        "Professor"
+      ],
+      [
+        "Grant Spencer",
+        "Professor"
+      ]
+    ],
+    [
+      [
+        "Amherst",
+        34
+      ],
+      [
+        "Austin",
+        28
+      ],
+      [
+        "Berkeley",
+        30
+      ],
+      [
+        "Boston",
+        36
+      ],
+      [
+        "Chicago",
+        56
+      ]
+    ],
+    [
+      [
+        "Monika Munireddy",
+        1228365.0
+      ],
+      [
+        "Samantha Morgan",
+        446065.0
+      ],
+      [
+        "James Orr",
+        288859.0
+      ],
+      [
+        "Shannon Jordan",
+        955484.0
+      ],
+      [
+        "Theresa Marshall",
+        353176.0
+      ]
+    ]
+  ],
+  "queries": [
+    "\n    SELECT DISTINCT PersonName, BirthDate\n    FROM salary_data;\n    ",
+    "\n    SELECT DISTINCT S.PersonName, S.SchoolName, S.SchoolCampus\n    FROM salary_data S\n    WHERE stillWorking = \"yes\";\n    ",
+    "\n    SELECT PersonName, JobTitle\n    FROM salary_data\n    WHERE JobTitle = \"Professor\" \n    AND SchoolName = \"University of Massachusetts\"\n    AND SchoolCampus = \"Dartmouth\"\n    AND stillWorking = \"yes\";\n    ",
+    "\n    SELECT SchoolCampus, COUNT(DISTINCT PersonName) AS NumPeople\n    FROM  salary_data\n    WHERE stillWorking = \"yes\"\n    GROUP BY SchoolCampus;\n    ",
+    "\n    SELECT PersonName, SUM(Earnings) AS TotalEarnings\n    FROM salary_data\n    GROUP BY PersonName;\n    "
+  ],
+  "db_name": "CIS552_plain_1MB"
+}

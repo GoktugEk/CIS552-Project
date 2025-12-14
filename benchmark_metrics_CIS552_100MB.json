@@ -1,0 +1,142 @@
+{
+  "label": "normalized",
+  "query_times": [
+    0.8030459880828857,
+    0.7232851982116699,
+    0.1261899471282959,
+    0.5827932357788086,
+    1.4443790912628174
+  ],
+  "num_results": [
+    146602,
+    32683,
+    383,
+    19,
+    9405
+  ],
+  "sample_results": [
+    [
+      [
+        "A, Pranesh E",
+        "09/16/1984"
+      ],
+      [
+        "Aaron Baker",
+        "01/24/1990"
+      ],
+      [
+        "Aaron Baker",
+        "01/25/1965"
+      ],
+      [
+        "Aaron Baker",
+        "03/07/1984"
+      ],
+      [
+        "Aaron Baker",
+        "03/08/1968"
+      ]
+    ],
+    [
+      [
+        "Elizabeth Jones",
+        "University of Massachusetts",
+        "Amherst"
+      ],
+      [
+        "Jorge Parker Jr.",
+        "University of California",
+        "Davis"
+      ],
+      [
+        "Zachary Lopez",
+        "University of Illinois",
+        "Springfield"
+      ],
+      [
+        "Jonathan Lewis",
+        "University of Illinois",
+        "Chicago"
+      ],
+      [
+        "Curtis Brown",
+        "University of Massachusetts",
+        "Lowell"
+      ]
+    ],
+    [
+      [
+        "Beth Obrien",
+        "Professor"
+      ],
+      [
+        "Jonathon Harrington",
+        "Professor"
+      ],
+      [
+        "Jessica Mcdaniel",
+        "Professor"
+      ],
+      [
+        "Andrew Beck",
+        "Professor"
+      ],
+      [
+        "Rachel Aguirre",
+        "Professor"
+      ]
+    ],
+    [
+      [
+        "Amherst",
+        1508
+      ],
+      [
+        "Austin",
+        1917
+      ],
+      [
+        "Berkeley",
+        1859
+      ],
+      [
+        "Boston",
+        1463
+      ],
+      [
+        "Chicago",
+        2482
+      ]
+    ],
+    [
+      [
+        "Morgan Jones",
+        19164288.0
+      ],
+      [
+        "Pamela Mejia",
+        19649083.0
+      ],
+      [
+        "Rebecca Holland",
+        21361881.0
+      ],
+      [
+        "Elizabeth Jones",
+        21439642.0
+      ],
+      [
+        "Jorge Parker Jr.",
+        26700987.0
+      ]
+    ]
+  ],
+  "queries": [
+    "\n    -- Query 1: List the unique PersonNames along with their BirthDates.\n    SELECT DISTINCT p.PersonName, p.BirthDate\n    FROM person p;\n    ",
+    "\n    -- Query 2: List the unique PersonNames of people who are currently actively working, along with the School Name and School Campus they are working at.\n    SELECT DISTINCT p.PersonName, s.SchoolName, s.SchoolCampus\n    FROM employment e\n    JOIN person p ON e.PersonID = p.PersonID\n    JOIN graduation g ON e.PersonID = g.PersonID\n    JOIN school s ON g.SchoolID = s.SchoolID\n    WHERE e.stillWorking = 'yes';\n    ",
+    "\n    -- Query 3: Show the names and job titles of all Assistant Professors (job title) currently working at University of Massachusetts Dartmouth.\n    SELECT p.PersonName, j.JobTitle\n    FROM employment e\n    JOIN person p ON e.PersonID = p.PersonID\n    JOIN job j ON e.JobID = j.JobID\n    JOIN graduation g ON e.PersonID = g.PersonID\n    JOIN school s ON g.SchoolID = s.SchoolID\n    WHERE j.JobTitle = 'Professor'\n      AND s.SchoolName = 'University of Massachusetts'\n      AND s.SchoolCampus = 'Dartmouth'\n      AND e.stillWorking = 'yes';\n    ",
+    "\n    -- Query 4: Show how many people are working at each Campus currently (most recent year, actively working).\n    SELECT s.SchoolCampus, COUNT(DISTINCT e.PersonID) AS NumPeople\n    FROM employment e\n    JOIN graduation g ON e.PersonID = g.PersonID\n    JOIN school s ON g.SchoolID = s.SchoolID\n    WHERE e.stillWorking = 'yes'\n    GROUP BY s.SchoolCampus;\n    ",
+    "\n    -- Query 5: Show the total earnings of each unique person along with their person names across all years.\n    SELECT p.PersonName, SUM(e.Earnings) AS TotalEarnings\n    FROM employment e\n    JOIN person p ON e.PersonID = p.PersonID\n    GROUP BY p.PersonName;\n    "
+  ],
+  "db_name": "CIS552_100MB"
+}

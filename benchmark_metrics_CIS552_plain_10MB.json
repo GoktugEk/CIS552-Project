@@ -1,0 +1,142 @@
+{
+  "label": "denormalized",
+  "query_times": [
+    0.09308481216430664,
+    0.05583477020263672,
+    0.049243927001953125,
+    0.050865888595581055,
+    0.0944068431854248
+  ],
+  "num_results": [
+    14729,
+    3592,
+    38,
+    19,
+    7429
+  ],
+  "sample_results": [
+    [
+      [
+        "Sara Davis",
+        "10/08/1987"
+      ],
+      [
+        "Angel Cruz",
+        "10/02/1973"
+      ],
+      [
+        "Muid Chowdhury",
+        "09/20/1962"
+      ],
+      [
+        "Dr. Anna Ward",
+        "06/23/1966"
+      ],
+      [
+        "Paul Lee",
+        "08/20/1959"
+      ]
+    ],
+    [
+      [
+        "Paul Lee",
+        "University of California",
+        "Santa Barbara"
+      ],
+      [
+        "Curtis Bentley",
+        "University of Illinois",
+        "Springfield"
+      ],
+      [
+        "Zachary Montgomery",
+        "University of Florida",
+        "Gainesville"
+      ],
+      [
+        "Suzanne Grant",
+        "University of California",
+        "Berkeley"
+      ],
+      [
+        "Crystal Harris",
+        "University of Texas",
+        "San Antonio"
+      ]
+    ],
+    [
+      [
+        "Sharon Smith",
+        "Professor"
+      ],
+      [
+        "Barbara Smith",
+        "Professor"
+      ],
+      [
+        "Ross Perez",
+        "Professor"
+      ],
+      [
+        "Zachary Medina",
+        "Professor"
+      ],
+      [
+        "Jeremy Roman",
+        "Professor"
+      ]
+    ],
+    [
+      [
+        "Amherst",
+        154
+      ],
+      [
+        "Austin",
+        190
+      ],
+      [
+        "Berkeley",
+        185
+      ],
+      [
+        "Boston",
+        138
+      ],
+      [
+        "Chicago",
+        229
+      ]
+    ],
+    [
+      [
+        "Sara Davis",
+        7424164.0
+      ],
+      [
+        "Angel Cruz",
+        1383500.0
+      ],
+      [
+        "Muid Chowdhury",
+        1428198.0
+      ],
+      [
+        "Dr. Anna Ward",
+        122013.0
+      ],
+      [
+        "Paul Lee",
+        2803945.0
+      ]
+    ]
+  ],
+  "queries": [
+    "\n    SELECT DISTINCT PersonName, BirthDate\n    FROM salary_data;\n    ",
+    "\n    SELECT DISTINCT S.PersonName, S.SchoolName, S.SchoolCampus\n    FROM salary_data S\n    WHERE stillWorking = \"yes\";\n    ",
+    "\n    SELECT PersonName, JobTitle\n    FROM salary_data\n    WHERE JobTitle = \"Professor\" \n    AND SchoolName = \"University of Massachusetts\"\n    AND SchoolCampus = \"Dartmouth\"\n    AND stillWorking = \"yes\";\n    ",
+    "\n    SELECT SchoolCampus, COUNT(DISTINCT PersonName) AS NumPeople\n    FROM  salary_data\n    WHERE stillWorking = \"yes\"\n    GROUP BY SchoolCampus;\n    ",
+    "\n    SELECT PersonName, SUM(Earnings) AS TotalEarnings\n    FROM salary_data\n    GROUP BY PersonName;\n    "
+  ],
+  "db_name": "CIS552_plain_10MB"
+}
